@@ -1,6 +1,7 @@
 package com.holdpay.member.repository;
 
 import com.holdpay.global.config.JpaConfig;
+import com.holdpay.global.config.TestcontainersConfig;
 import com.holdpay.member.domain.Member;
 import com.holdpay.member.domain.Role;
 import org.junit.jupiter.api.Test;
@@ -13,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import(JpaConfig.class)
+@Import({JpaConfig.class, TestcontainersConfig.class})
 class MemberRepositoryTest {
 
     @Autowired
