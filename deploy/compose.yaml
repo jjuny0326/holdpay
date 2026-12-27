@@ -1,0 +1,33 @@
+services:
+  app:
+    image: ghcr.io/jjuny0326/holdpay:${IMAGE_TAG}
+    container_name: holdpay-app
+    ports:
+      - "80:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/holdpay
+      DB_USERNAME: holdpay
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: holdpay-postgres
+    environment:
+      POSTGRES_DB: holdpay
+      POSTGRES_USER: holdpay
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U holdpay -d holdpay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
